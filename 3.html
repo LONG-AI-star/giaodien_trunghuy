@@ -1,0 +1,113 @@
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh giá Sân Cầu Lông</title>
+   <link rel="stylesheet" href="3.css">
+</head>
+<body>
+    <h1>Đánh giá Sân Cầu Lông</h1>
+    
+    <form id="ratingForm">
+        <label for="courtName">Tên sân cầu lông:</label>
+        <input type="text" id="courtName" required>
+        
+        <label for="address">Địa chỉ:</label>
+        <input type="text" id="address" required>
+        
+        <label>Đánh giá sao:</label>
+        <div class="rating" id="ratingStars">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+        </div>
+        
+        <label for="comment">Nhận xét:</label>
+        <textarea id="comment" rows="4" placeholder="Viết nhận xét của bạn..."></textarea>
+        
+        <button type="submit">Gửi đánh giá</button>
+    </form>
+    
+    <div class="reviews">
+        <h2>Danh sách đánh giá</h2>
+        <div id="reviewsList"></div>
+    </div>
+
+    <script>
+        let selectedRating = 0;
+        const stars = document.querySelectorAll('.star');
+        
+        // Xử lý chọn sao
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.dataset.value);
+                stars.forEach(s => s.classList.remove('selected'));
+                for (let i = 0; i < selectedRating; i++) {
+                    stars[i].classList.add('selected');
+                }
+            });
+        });
+        
+        // Xử lý form submit
+        document.getElementById('ratingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const courtName = document.getElementById('courtName').value;
+            const address = document.getElementById('address').value;
+            const comment = document.getElementById('comment').value;
+            
+            if (!courtName || !address || selectedRating === 0) {
+                alert('Vui lòng điền đầy đủ thông tin và chọn đánh giá sao!');
+                return;
+            }
+            
+            // Tạo đối tượng đánh giá
+            const review = {
+                courtName,
+                address,
+                rating: selectedRating,
+                comment,
+                date: new Date().toLocaleString()
+            };
+            
+            // Lưu vào localStorage (tạm thời)
+            let reviews = JSON.parse(localStorage.getItem('badmintonReviews')) || [];
+            reviews.push(review);
+            localStorage.setItem('badmintonReviews', JSON.stringify(reviews));
+            
+            // Hiển thị đánh giá mới
+            displayReviews();
+            
+            // Reset form
+            this.reset();
+            selectedRating = 0;
+            stars.forEach(s => s.classList.remove('selected'));
+        });
+        
+        // Hàm hiển thị danh sách đánh giá
+        function displayReviews() {
+            const reviewsList = document.getElementById('reviewsList');
+            const reviews = JSON.parse(localStorage.getItem('badmintonReviews')) || [];
+            
+            reviewsList.innerHTML = '';
+            reviews.forEach(review => {
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review';
+                reviewDiv.innerHTML = `
+                    <h3>${review.courtName}</h3>
+                    <p><strong>Địa chỉ:</strong> ${review.address}</p>
+                    <p><strong>Đánh giá:</strong> ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</p>
+                    <p><strong>Nhận xét:</strong> ${review.comment}</p>
+                    <p><small>Ngày: ${review.date}</small></p>
+                `;
+                reviewsList.appendChild(reviewDiv);
+            });
+        }
+        
+        // Hiển thị đánh giá khi tải trang
+        displayReviews();
+    </script>
+</body>
+</html>

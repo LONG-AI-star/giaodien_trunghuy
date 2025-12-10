@@ -1,0 +1,121 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: #333;
+    min-height: 100vh;
+}
+h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+form:hover {
+    transform: translateY(-5px);
+}
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2d3436;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+input:focus, textarea:focus {
+    border-color: #0984e3;
+    outline: none;
+}
+button {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+    background: linear-gradient(135deg, #00a085, #00b8a6);
+    transform: scale(1.05);
+}
+.rating {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.star {
+    font-size: 30px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+.star:hover, .star.selected {
+    color: #ffc107;
+    transform: scale(1.2);
+}
+.reviews {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.reviews h2 {
+    color: #2d3436;
+    margin-bottom: 20px;
+}
+.review {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    transition: background 0.3s ease;
+}
+.review:hover {
+    background: #f8f9fa;
+}
+.review:last-child {
+    border-bottom: none;
+}
+.review h3 {
+    color: #0984e3;
+    margin: 0 0 10px 0;
+}
+.review p {
+    margin: 5px 0;
+}
+.review small {
+    color: #636e72;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    form, .reviews {
+        padding: 20px;
+    }
+    .rating {
+        justify-content: center;
+    }
+    .star {
+        font-size: 24px;
+    }
+}
